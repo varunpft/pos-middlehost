@@ -1,0 +1,26 @@
+---
+spring:
+  application:
+    name: ina-txn-pos
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+ina:
+  database:
+    username: postgres
+    password: root
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/posTxn
+
+
+application:
+  roles:
+
+client:
+  reference: tms-client
+keycloak:
+  auth:
+    issuer: https://keycloak.zyropos.com/realms/ZYRO-STG
+  certs:
+    url: https://keycloak.zyropos.com/realms/ZYRO-STG/protocol/openid-connect/certs

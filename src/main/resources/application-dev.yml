@@ -1,0 +1,10 @@
+---
+spring:
+  application:
+    name: ina-txn-pos
+ina:
+  database:
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driverClassName: ${DB_DRIVER_CLASS_NAME}
+    url: ${DB_URL}

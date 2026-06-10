@@ -1,0 +1,214 @@
+spring:
+  jpa:
+  application:
+    name: ina-txn-pos
+
+
+  properties:
+    hibernate:
+      dialect: ${HIBERNATE_DIALECT}
+      default_schema: ${DEFAULT_SCHEMA}
+
+server:
+  port: 8804
+  error:
+    path: /error
+
+
+ina:
+    database:
+      url: ${DB_URL}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      driverClassName: ${DB_DRIVER_CLASS_NAME}
+      poolName: INAMHHikariCP
+      maxPoolSize: 10
+      minimumIdle: 10
+      idleTimeout: 600000
+      maxLifetime: 1800000
+      connectionTimeout: 60000
+      leakDetectionThreshold: 100000
+      autoCommit: false
+      cachePrepStmts: true
+      prepStmtCacheSize: 1024
+      prepStmtCacheSqlLimit: 4096
+      useServerPrepStmts: true
+      housekeepingPeriodMs: 60000
+
+    property-config:
+      issuerDetails:
+        "RBL": "123456789012345"
+        "MADA": "678901234567890"
+        "ANM": "234567890123456"
+        "TXN": "789012345678901"
+        "TMS": "890123456789012"
+      keyType:
+        "ECC" : "ECDH,ECMQV,ECDSA,EdDSA,ECIES,Curve25519,Curve448,secp256k1,SM2"
+        "RSA" : "RSASSA-PKCS1-v1_5,RSASSA-PSS,RSAES-PKCS1-v1_5,RSAES-OAEP,RSA-SHA256, RSA-SHA512,TLS/SSL, IPsec, SSH,PKI, S/MIME, CMS"
+      certificateSubRequest:
+        "org": "INA_PAYMENTS"
+        "locale": "BANGALORE"
+        "state": "KA"
+        "country": "IN"
+      algoToBeUsed:
+        "CA" : "ECP521"
+        "LEAF": "ECP256"
+      certTypeAndAssociatedParent:
+        "TXN_SUB_CA" : "TXN_SUB_CA,ROOT_CA"
+        "TXN_SERVER_SUB_CA" : "TXN_SERVER_SUB_CA,TXN_SUB_CA,ROOT_CA"
+        "TXN_SPOS_SUB_CA" : "TXN_SPOS_SUB_CA,TXN_SUB_CA,ROOT_CA"
+        "TXN_SERVER_ENCRYPTION_KP": "TXN_SERVER_ENCRYPTION_KP,TXN_SERVER_SUB_CA,TXN_SUB_CA,ROOT_CA"
+        "TXN_SERVER_SIGNATURE_KP": "TXN_SERVER_SIGNATURE_KP,TXN_SERVER_SUB_CA,TXN_SUB_CA,ROOT_CA"
+        "TXN_SPOS_ENCRYPTION_KP": "TXN_SPOS_ENCRYPTION_KP,TXN_SPOS_SUB_CA,TXN_SUB_CA,ROOT_CA"
+        "TXN_SPOS_SIGNATURE_KP": "TXN_SPOS_SIGNATURE_KP,TXN_SPOS_SUB_CA,TXN_SUB_CA,ROOT_CA"
+      dekKeyConfiguration:
+        "KEY_TYPE" : "DEK"
+        "USE_MODE" : "BOTH"
+        "ALGO" : "A128"
+        "AEK_KEY_SIZE": "16"
+      ivForAEKEncryptionAndDecryption: "9879082765109538"
+      keyExpiryInMilliSeconds: "31536000000"
+      keyExportToolPath:
+        "mac" : "src/main/resources/cert-tools/macOS/KeyExportTool"
+        "linux": "src/main/resources/cert-tools/Linux/KeyExportTool"
+        "windows": "src/main/resources/cert-tools/Windows/KeyExportTool.exe"
+      tr31KeyBlockHeader:
+        "keyBlockType": "D"
+        "keyUsage": "S2"
+        "export": "E"
+        "algorithm": "E"
+        "keyUseFor": "B"
+        "version": "00"
+      ksnCounterDetails:
+        vendorId : "1000"
+        ksnPrefix: "00"
+      cryptoConfig:
+#        baseUrl: "http://localhost:8001"
+        baseUrl:  ${CRYPTO_CONFIG_BASE_URL}
+        hsmName: "AT"
+        pathToGenerateDEK: "/v1/crypto/key_gen"
+        pathToGenerateRandomNumber: "/v1/crypto/rand_gen"
+        pathToEncryptData: "/v1/crypto/data_encr"
+        pathToDecryptData: "/v1/crypto/data_decr"
+        pathToGenerateKeyPair: "/v1/crypto/kp_gen"
+        pathToGenSign: "/v1/crypto/gen_sign"
+        pathToGenerateTransportKey: "/v1/crypto/ecdh"
+        pathToGenerateKey: "/v1/crypto/key_gen"
+        pathToGenerateIPEK: "/v1/crypto/ipek_derive"
+        pathToExportTR31Format: "/v1/crypto/exp_tr31"
+        pathToPinTrans: "/v1/crypto/trans_pin"
+    http:
+      max-total: 1000
+      max-route: 1000
+      conn-timeout: 100000
+      read-timeout: 100000
+
+    rbl:
+      sale:
+        mandatory:
+          fields: 3, 4, 11, 12, 13, 22, 25, 35, 41, 42, 47, 57, 62
+
+      void:
+        mandatory:
+          fields: 3, 4, 11, 12, 13, 39, 41, 42, 57, 62
+
+      reversal:
+        mandatory:
+          fields: 3, 4, 11, 12, 13, 22, 25, 35, 41, 42, 47, 57, 62
+
+      preAuth:
+        mandatory:
+          fields: 3, 4, 11, 12, 13, 22, 25, 35, 41, 42, 47, 57, 62
+
+      preAuthCompletion:
+        mandatory:
+          fields: 3, 4, 11, 12, 13, 22, 25, 37, 38, 41, 42, 57, 62
+
+      settlement:
+        mandatory:
+          fields: 11, 12, 13, 41, 42, 63
+
+      batchSync:
+        mandatory:
+          fields: 41, 42
+
+    hdfc:
+      sale:
+        mandatory:
+          fields: 3, 4, 11, 12, 13, 22, 24, 41, 42
+
+      void:
+        mandatory:
+          fields: 11, 12, 13
+
+      reversal:
+        mandatory:
+          fields: 11, 12, 13
+
+      saleResponse:
+        mandatory:
+            fields: 4,11,12,24,37,41
+
+
+timestamp:
+  validity:
+    ms: 2800000
+
+
+client:
+  reference: ${CLIENT_REFERENCE}
+keycloak:
+  auth:
+    issuer: ${KEYCLOAK_AUTH_ISSUER}
+  certs:
+    url: ${KEYCLOAK_CERTS_URL}
+
+application:
+  roles: ${CLIENT_APPLICATION_ROLES}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+
+initiate:
+  upiPayment:
+    url: https://secure.myzyro.com/api/PaymentProcess/InitiateS2S
+
+check:
+  status:
+    orderId:
+      url: https://secure.myzyro.com/api/PaymentProcess/CheckStatusByOrderId
+x-api-key: 1ED374B6-A520-4DE7-A579-0989FBA42447
+callback:
+  url: https://example.com/upi/callback
+
+
+mqtt:
+  clientId: POC_ZYRO_2
+  broker: ssl://a2tqftwobaashd-ats.iot.us-east-1.amazonaws.com:8883
+  ca:
+    cert:
+      file: certs/POC_ZYRO_certificate.pem.crt
+  client:
+    cert:
+      file: certs/AmazonRootCA1.pem
+  private:
+    key:
+      file: certs/POC_ZYRO_private.pem.key
+  onboarding:
+    topic: zyro/onboarding/+/+
+  publish: zyro/txn/details
+
+aws:
+  region: us-east-1
+  credentials:
+    accessKey: 
+    secretKey: 
+  policy:
+    name: ZYRO_POLICY
+s3:
+  bucket:
+    name: ina-payments-gtms
